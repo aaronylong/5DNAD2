@@ -1,0 +1,22 @@
+{
+    "rounds": [
+        {
+            "roundName": "Swiss Non-Elim",
+            "beatmaps": [
+                {"beatmap_id": 5809885, "mod": "NM", "order": 1},
+                {"beatmap_id": 4544929, "mod": "NM", "order": 2, "wincon": "accuracy"},
+                {"beatmap_id": 4747975, "mod": "NM", "order": 3},
+                {"beatmap_id": 4438538, "mod": "NM", "order": 4},
+                {"beatmap_id": 3744533, "mod": "NM", "order": 5},
+                {"beatmap_id": 5843562, "mod": "HD", "order": 1},
+                {"beatmap_id": 5192495, "mod": "HD", "order": 2},
+                {"beatmap_id": 1656870, "mod": "HR", "order": 1},
+                {"beatmap_id": 5661763, "mod": "HR", "order": 2},
+                {"beatmap_id": 5329554, "mod": "DT", "order": 1},
+                {"beatmap_id": 3639413, "mod": "DT", "order": 2},
+                {"beatmap_id": 4721718, "mod": "DT", "order": 3},
+                {"beatmap_id": 3258081, "mod": "FM", "order": 1, "EZMultiplier": 2.2}
+            ]
+        }
+    ]
+}

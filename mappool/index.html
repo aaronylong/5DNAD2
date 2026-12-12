@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>5DNAD2 Mappool</title>
+
+    <link rel="stylesheet" href="../_shared/css/common.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="../_shared/deps/jquery-4.0.0.min.js"></script>
+    <script src="../_shared/deps/reconnecting-websocket.min.js"></script>
+</head>
+<body>
+    <div class="main">
+        <video class="background-video" autoplay loop muted playsinline src="../_shared/assets/mappool.mp4"></video>
+
+        <!-- Header -->
+        <div class="team team-left">
+            <div class="team-image-frame"><img class="team-image missing" id="team-image-left"></div>
+            <div class="team-info">
+                <div class="team-name" id="team-name-left"></div>
+                <div class="team-stars" id="team-stars-left"></div>
+            </div>
+        </div>
+        <div class="header-center">
+            <img class="header-logo" src="../_shared/assets/logo.png">
+            <div class="round-name" id="round-name"></div>
+        </div>
+        <div class="team team-right">
+            <div class="team-image-frame"><img class="team-image missing" id="team-image-right"></div>
+            <div class="team-info">
+                <div class="team-name" id="team-name-right"></div>
+                <div class="team-stars" id="team-stars-right"></div>
+            </div>
+        </div>
+
+        <!-- Bans + picks, slots built per round -->
+        <div class="side-column side-left">
+            <div class="ban-row" id="bans-left"></div>
+            <div class="pick-column" id="picks-left"></div>
+        </div>
+        <div class="side-column side-right">
+            <div class="ban-row" id="bans-right"></div>
+            <div class="pick-column" id="picks-right"></div>
+        </div>
+
+        <!-- Now playing -->
+        <div class="now-playing" id="now-playing">
+            <div class="np-image-frame">
+                <img class="np-image" data-np="image">
+                <div class="np-slot hidden" data-np-wrap="slot"><span data-np="slot"></span></div>
+            </div>
+            <div class="np-card">
+                <div class="np-group np-song">
+                    <div class="np-medium np-ellipsis" data-np="artist"></div>
+                    <div class="np-large np-clamp" data-np="title"></div>
+                </div>
+                <div class="np-group np-difficulty">
+                    <div class="np-medium np-ellipsis" data-np="version"></div>
+                    <div class="np-large np-ellipsis" data-np="mapper"></div>
+                </div>
+                <div class="np-stats">
+                    <div><div class="np-small">Length</div><div class="np-large" data-np="len"></div></div>
+                    <div><div class="np-small">BPM</div><div class="np-large" data-np="bpm"></div></div>
+                    <div><div class="np-small">SR</div><div class="np-large" data-np="sr"></div></div>
+                    <div><div class="np-small">CS</div><div class="np-large" data-np="cs"></div></div>
+                    <div><div class="np-small">AR</div><div class="np-large" data-np="ar"></div></div>
+                    <div><div class="np-small">OD</div><div class="np-large" data-np="od"></div></div>
+                </div>
+                <div class="np-picker hidden" data-np-wrap="picker">PICKED BY <span class="np-picker-team" data-np="picker"></span></div>
+            </div>
+        </div>
+
+        <!-- Lobby chat; casters / bottom right left to OBS -->
+        <div class="chat mappool-chat">
+            <div class="chat-messages" id="chat-messages"></div>
+        </div>
+    </div>
+
+    <!-- Control panel -->
+    <div class="sidebar">
+        <div class="column">
+            <section class="sidebar-section">
+                <h1>Match</h1>
+                <p class="status-text" id="round-current"></p>
+                <p class="status-text" id="round-info"></p>
+                <div class="sidebar-button-container">
+                    <!-- 2+ rounds only -->
+                    <button class="full-width-button hidden" id="switch-pool">SWITCH POOL</button>
+                    <button class="full-width-button" id="reset-match">RESET MATCH</button>
+                </div>
+            </section>
+            <section class="sidebar-section">
+                <h1>Stars</h1>
+                <div class="sidebar-button-container">
+                    <button id="star-left-plus">LEFT ++</button>
+                    <button id="star-right-plus">RIGHT ++</button>
+                    <button id="star-left-minus">LEFT --</button>
+                    <button id="star-right-minus">RIGHT --</button>
+                    <button class="full-width-button" id="toggle-stars">STARS: ON</button>
+                </div>
+            </section>
+            <section class="sidebar-section">
+                <h1>Next Picker</h1>
+                <p class="status-text" id="next-picker"></p>
+                <div class="sidebar-button-container">
+                    <button id="next-picker-left">LEFT</button>
+                    <button id="next-picker-right">RIGHT</button>
+                    <button class="full-width-button" id="next-picker-none">NO ONE</button>
+                    <button class="full-width-button toggle-inactive" id="toggle-autopick">AUTOPICK: OFF</button>
+                </div>
+            </section>
+        </div>
+        <div class="column">
+            <section class="sidebar-section">
+                <h1>Mappool</h1>
+                <p>
+                    Left Click = Left Pick<br>
+                    Right Click = Right Pick<br>
+                    Ctrl + LC = Left Ban<br>
+                    Ctrl + RC = Right Ban<br>
+                    Alt + Click = Clear
+                </p>
+                <div class="sidebar-button-container" id="map-buttons"></div>
+            </section>        </div>
+        <div class="column">
+            <section class="sidebar-section">
+                <h1>Scenes</h1>
+                <div class="sidebar-button-container">
+                    <button class="full-width-button toggle-active" id="toggle-auto-advance">AUTO ADVANCE: ON</button>
+                </div>
+                <p class="status-text" id="auto-advance-label"></p>
+                <h2>Click to switch</h2>
+                <div class="sidebar-button-container" id="scene-buttons"></div>
+            </section>
+        </div>
+    </div>
+
+    <script type="module" src="index.js"></script>
+</body>
+</html>

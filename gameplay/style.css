@@ -1,0 +1,204 @@
+/* ============================================================
+   Gameplay (1920 x 1080), from the Gameplay mockup
+   ============================================================ */
+:root {
+    --header-x: 72px;
+
+    /* Client area 1920 x 720 like 4wc, y 160-880 */
+    --client-top: 160px;
+    --client-bottom: 880px;
+
+    /* Score bar 880-910, now playing below, chat right */
+    --footer-row-top: 916px;
+    --np-width: 667px;   /* keeps the info column at 377px */
+    --chat-width: 641px;
+    --chat-right: 30px;
+}
+
+/* ============================================================
+   Scores
+   ============================================================ */
+.scores {
+    --score-bar-height: 30px;
+    position: absolute;
+    top: var(--client-bottom);
+    left: 0;
+    width: var(--width);
+    height: 120px;
+    transition: opacity 400ms ease-in-out;
+}
+
+.score-bar {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: var(--score-bar-height);
+    background-color: var(--white);
+    transition: width 300ms ease-out;
+}
+.score-bar-left { right: 50%; }
+.score-bar-right { left: 50%; }
+
+/* Visible gaps: bar -> digits 13px, score -> diff ~7.5px */
+.score {
+    position: absolute;
+    top: 34px;
+    font-size: 30px;
+    line-height: 36px;
+    color: var(--white);
+}
+.score-left { right: calc(50% + 14px); }
+.score-right { left: calc(50% + 14px); }
+/* Leader bold, other not dimmed */
+.score.score-lead { font-weight: var(--weight-strong); }
+
+/* Centred under the scores, arrow on the leader's side (4wc, 16px like 4wc) */
+.score-diff {
+    position: absolute;
+    top: 71px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: var(--weight-strong);
+    white-space: nowrap;
+    /* Glow vs the grid lines; filter so the arrows get it too */
+    filter: drop-shadow(0 0 6px var(--blue));
+}
+.score-diff-arrow {
+    width: 7px;
+    height: 10px;
+    background-color: var(--white);
+    visibility: hidden;   /* keeps the number centred */
+}
+.arrow-left { clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+.arrow-right { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.score-diff.lead-left .arrow-left,
+.score-diff.lead-right .arrow-right { visibility: visible; }
+.score-diff.tied { visibility: hidden; }
+
+/* ============================================================
+   Now playing, bottom left, horizontal "map deets": image left, info right
+   ============================================================ */
+.now-playing {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: var(--np-width);
+    height: calc(var(--height) - var(--footer-row-top));
+    display: flex;
+    border: var(--line);
+    background-color: var(--fill);
+}
+
+.np-image-frame {
+    position: relative;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+    border-right: var(--line);
+    overflow: hidden;
+    background-color: var(--fill);
+}
+.np-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.np-slot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 2px 9px;
+    background-color: var(--fill);
+    border-left: var(--line);
+    border-bottom: var(--line);
+    font-size: 21px;
+    font-weight: var(--weight-strong);
+}
+/* "…" only past the image width */
+.np-picker {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    max-width: 100%;
+    padding: 5px 10px;
+    background-color: var(--white);
+    color: var(--fill);
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.np-picker-team {
+    font-weight: var(--weight-strong);
+    text-transform: uppercase;
+}
+
+/* Grid for the stats: CS/AR/OD | LEN/BPM/SR (right-aligned). Text rows span both */
+.np-info {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;   /* fixed, stats don't shift */
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 24px;
+    padding: 14px 16px 12px;
+}
+.np-artist, .np-title, .np-row { grid-column: 1 / -1; }
+.np-label {
+    font-size: 14px;
+    line-height: 18px;
+    text-transform: uppercase;
+}
+.np-artist {
+    font-size: 14px;
+    line-height: 18px;
+}
+.np-title {
+    font-size: 20px;
+    line-height: 26px;
+}
+/* "Difficulty by Mapper", one line */
+.np-row {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 19px;
+    min-width: 0;
+}
+.np-ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.np-stats { display: contents; }
+.np-stat-group {
+    display: flex;
+    gap: 16px;
+    align-self: end;
+}
+.np-stat-group:last-child { justify-content: flex-end; }
+.np-stat-group > div { text-align: center; }
+.np-stat {
+    font-size: 19px;
+    line-height: 23px;
+}
+
+/* ============================================================
+   Lobby chat, bottom right, blue box
+   Twitch chat goes under it in OBS: box fades out when scores show
+   ============================================================ */
+.gameplay-chat {
+    right: var(--chat-right);
+    top: var(--client-bottom);
+    bottom: 0;
+    width: var(--chat-width);
+    padding: 8px 12px;
+    background-color: var(--blue);
+    opacity: 1;
+}
+.gameplay-chat.chat-hidden { opacity: 0; }

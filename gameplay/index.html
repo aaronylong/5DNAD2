@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>5DNAD2 Gameplay</title>
+
+    <link rel="stylesheet" href="../_shared/css/common.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="../_shared/deps/jquery-4.0.0.min.js"></script>
+    <script src="../_shared/deps/reconnecting-websocket.min.js"></script>
+    <script src="../_shared/deps/countUp.js"></script>
+</head>
+<body>
+    <div class="main">
+        <!-- Transparent; video, clients (y 160-880) and Twitch chat are OBS sources underneath -->
+
+        <!-- Header -->
+        <div class="team team-left">
+            <div class="team-image-frame"><img class="team-image missing" id="team-image-left"></div>
+            <div class="team-info">
+                <div class="team-name" id="team-name-left"></div>
+                <div class="team-stars" id="team-stars-left"></div>
+            </div>
+        </div>
+        <div class="header-center">
+            <img class="header-logo" src="../_shared/assets/logo.png">
+            <div class="round-name" id="round-name"></div>
+        </div>
+        <div class="team team-right">
+            <div class="team-image-frame"><img class="team-image missing" id="team-image-right"></div>
+            <div class="team-info">
+                <div class="team-name" id="team-name-right"></div>
+                <div class="team-stars" id="team-stars-right"></div>
+            </div>
+        </div>
+
+        <!-- Scores: bar grows from the centre toward the leader -->
+        <div class="scores" id="scores">
+            <div class="score-bar score-bar-left" id="score-bar-left"></div>
+            <div class="score-bar score-bar-right" id="score-bar-right"></div>
+            <div class="score score-left" id="score-left">0</div>
+            <div class="score score-right" id="score-right">0</div>
+            <div class="score-diff" id="score-diff-container">
+                <span class="score-diff-arrow arrow-left" id="score-diff-arrow-left"></span>
+                <span id="score-diff">0</span>
+                <span class="score-diff-arrow arrow-right" id="score-diff-arrow-right"></span>
+            </div>
+        </div>
+
+        <!-- Now playing -->
+        <div class="now-playing" id="now-playing">
+            <div class="np-image-frame">
+                <img class="np-image" data-np="image">
+                <div class="np-slot hidden" data-np-wrap="slot"><span data-np="slot"></span></div>
+                <div class="np-picker hidden" data-np-wrap="picker">PICKED BY <span class="np-picker-team" data-np="picker"></span></div>
+            </div>
+            <div class="np-info">
+                <div class="np-artist np-ellipsis" data-np="artist"></div>
+                <div class="np-title np-ellipsis" data-np="title"></div>
+                <div class="np-row np-ellipsis"><span data-np="version"></span> by <span data-np="mapper"></span></div>
+                <div class="np-stats">
+                    <div class="np-stat-group">
+                        <div><div class="np-label">CS</div><div class="np-stat" data-np="cs"></div></div>
+                        <div><div class="np-label">AR</div><div class="np-stat" data-np="ar"></div></div>
+                        <div><div class="np-label">OD</div><div class="np-stat" data-np="od"></div></div>
+                    </div>
+                    <div class="np-stat-group">
+                        <div><div class="np-label">LEN</div><div class="np-stat" data-np="len"></div></div>
+                        <div><div class="np-label">BPM</div><div class="np-stat" data-np="bpm"></div></div>
+                        <div><div class="np-label">SR</div><div class="np-stat" data-np="sr"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lobby chat, hidden while scores show (5USC26) -->
+        <div class="chat gameplay-chat" id="chat">
+            <div class="chat-messages" id="chat-messages"></div>
+        </div>
+    </div>
+
+    <script type="module" src="index.js"></script>
+</body>
+</html>

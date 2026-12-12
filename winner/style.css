@@ -1,0 +1,46 @@
+/* Winner, from the "Team Winner" sketch (no star outlines) */
+
+.winner-logo {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+}
+
+.winner-content {
+    position: absolute;
+    top: 355px;
+    left: 0;
+    width: var(--width);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.winner-title {
+    font-size: 84px;
+    line-height: 84px;
+    letter-spacing: 4px;
+    margin-bottom: 50px;
+}
+
+.winner-team-name {
+    margin-top: 32px;
+    max-width: 1500px;
+    font-size: 46px;
+    line-height: 56px;
+    height: 56px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 4 x 2, captain first */
+.winner-roster {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(4, 265px);
+    row-gap: 29px;
+    text-align: center;
+}

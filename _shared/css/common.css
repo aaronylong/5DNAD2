@@ -1,0 +1,303 @@
+/* ============================================================
+   Shared styles
+   BalginExp Light / SemiBold (ExLight unused); base Balgin for chats + rosters
+   ============================================================ */
+
+@font-face { font-family: "BalginExp"; src: url("../fonts/BalginExp-ExLight.TTF"); font-weight: 200; }
+@font-face { font-family: "BalginExp"; src: url("../fonts/BalginExp-Light.TTF"); font-weight: 300; }
+@font-face { font-family: "BalginExp"; src: url("../fonts/BalginExp-Regular.TTF"); font-weight: 400; }
+@font-face { font-family: "BalginExp"; src: url("../fonts/BalginExp-SemiBold.TTF"); font-weight: 600; }
+@font-face { font-family: "Balgin"; src: url("../fonts/Balgin-Light.TTF"); font-weight: 300; }
+@font-face { font-family: "Balgin"; src: url("../fonts/Balgin-SemiBold.TTF"); font-weight: 600; }
+
+:root {
+    --width: 1920px;
+    --height: 1080px;
+
+    --blue: #0621CA;          /* THE COLOR: shadows, gameplay chat box */
+    --blue-dark: #041891;     /* control panel */
+    --fill: #051DAE;          /* element fills, halfway between the two */
+    --white: #ffffff;
+    --dim: rgb(255 255 255 / 45%);
+    --line-width: 1.5px;
+    --line: var(--line-width) solid var(--white);
+
+    /* Chat names */
+    --team-left: #FF4D5E;
+    --team-right: #9FB1FF;
+
+    --weight-main: 300;
+    --weight-strong: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+* { box-sizing: border-box; }
+
+/* No overflow: hidden, control panel sits right of the canvas (cropped in OBS) */
+html, body {
+    margin: 0;
+    padding: 0;
+}
+::-webkit-scrollbar { display: none; }
+
+body {
+    font-family: "BalginExp", sans-serif;
+    font-weight: var(--weight-main);
+    color: var(--white);
+}
+
+.hidden { display: none !important; }
+
+/* ============================================================
+   Canvas + background video
+   ============================================================ */
+.main {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--width);
+    height: var(--height);
+    overflow: hidden;
+}
+
+.background-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--width);
+    height: var(--height);
+    object-fit: cover;
+    background-color: var(--blue);
+}
+
+/* Optional GFX grid lines */
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--width);
+    height: var(--height);
+    background: url("../assets/grid.png") center / cover no-repeat;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* ============================================================
+   Header: teams, stars, logo, round
+   Band = 0-160 (above the client area), logo centred, team image 30-130.
+   Scenes set --header-x only
+   ============================================================ */
+:root {
+    --header-band: 160px;   /* client area top */
+    --team-gap: 30px;       /* (band - image) / 2 */
+}
+
+.team {
+    position: absolute;
+    bottom: calc(var(--height) - var(--header-band) + var(--team-gap));
+    display: flex;
+    align-items: flex-end;
+    gap: 32px;
+}
+.team-left { left: var(--header-x); }
+.team-right { right: var(--header-x); flex-direction: row-reverse; text-align: right; }
+
+.team-image-frame {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    border: var(--line);
+    background-color: var(--fill);
+}
+.team-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.team-image.missing { visibility: hidden; }
+
+.team-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.team-right .team-info { align-items: flex-end; }
+
+.team-name {
+    max-width: 440px;
+    font-size: 32px;
+    line-height: 48px;
+    height: 48px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.team-stars {
+    display: flex;
+    gap: 9px;
+    height: 40px;
+}
+.team-right .team-stars { flex-direction: row-reverse; }
+
+/* X asset rotated into a star */
+.star {
+    width: 40px;
+    height: 40px;
+    transform: rotate(45deg) scale(0.85);
+}
+
+.header-center {
+    position: absolute;
+    top: calc(var(--header-band) / 2);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+.header-logo { height: 85px; }
+.round-name {
+    font-size: 23px;
+    line-height: 30px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   Rosters (team intro, winner), captain bold
+   ============================================================ */
+.roster-player {
+    font-family: "Balgin", sans-serif;
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 32px;
+    white-space: nowrap;
+}
+.roster-captain { font-weight: var(--weight-strong); }
+
+/* Intro / winner */
+.team-image-frame.team-image-large {
+    width: 211px;
+    height: 211px;
+}
+
+/* ============================================================
+   Lobby chat (4wc style)
+   ============================================================ */
+.chat {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    transition: opacity 400ms ease-in-out;
+}
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: scroll;
+    max-height: 100%;
+}
+.chat-messages::-webkit-scrollbar { display: none; }
+
+.chat-message {
+    font-family: "Balgin", sans-serif;
+    font-weight: 300;
+    font-size: 19px;
+    line-height: 25px;
+    word-break: break-word;
+}
+.chat-name {
+    font-weight: var(--weight-strong);
+    margin-right: 10px;
+    white-space: nowrap;
+}
+.chat-name::after { content: ":"; }
+.chat-left { color: var(--team-left); }
+.chat-right { color: var(--team-right); }
+.chat-bot { color: var(--white); }
+.chat-unknown { color: #FFE100; }   /* refs / casters / specs */
+
+/* ============================================================
+   Control panel, right of the canvas (OBS Interact)
+   From 5EC27 / 5USC26 mappool sidebars
+   ============================================================ */
+.sidebar {
+    position: absolute;
+    top: 0;
+    left: var(--width);
+    width: 750px;
+    min-height: var(--height);
+    display: flex;
+    background-color: var(--blue-dark);
+    font-family: "BalginExp", sans-serif;
+    font-weight: 400;
+    color: var(--white);
+    text-align: center;
+}
+.column {
+    width: 250px;
+    border-right: 2px solid var(--white);
+}
+.sidebar-section {
+    border-bottom: 2px solid var(--white);
+    padding: 10px 10px 18px;
+}
+.sidebar-section h1 {
+    font-size: 22px;
+    font-weight: var(--weight-strong);
+    margin: 6px 0 12px;
+}
+.sidebar-section h2 {
+    font-size: 16px;
+    font-weight: var(--weight-strong);
+    margin: 12px 0 6px;
+}
+.sidebar-section p {
+    font-size: 13px;
+    line-height: 18px;
+    margin: 0 0 10px;
+}
+.sidebar-button-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+.sidebar button {
+    width: 105px;
+    min-height: 38px;
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+/* Double height (5USC26 #scene-collection) */
+.sidebar #scene-buttons button { min-height: 60px; }
+.sidebar button:active { background-color: var(--white); color: var(--blue-dark); }
+.sidebar button.full-width-button { width: 220px; }
+.sidebar button:disabled { opacity: 0.4; cursor: not-allowed; }
+.sidebar .status-text { font-size: 15px; min-height: 20px; margin: 6px 0; }
+
+.toggle-active { background-color: rgb(32 121 44) !important; }
+.toggle-inactive { background-color: rgb(121 32 32) !important; }
+
+/* Map buttons: red / blue, picks filled, bans struck through */
+:root {
+    --panel-left: #E8344A;
+    --panel-right: #2F7BFF;
+}
+.sidebar .map-button.picked-left { background-color: var(--panel-left); border-color: var(--panel-left); }
+.sidebar .map-button.picked-right { background-color: var(--panel-right); border-color: var(--panel-right); }
+.sidebar .map-button.banned-left,
+.sidebar .map-button.banned-right { text-decoration: line-through; border-width: 3px; }
+.sidebar .map-button.banned-left { border-color: var(--panel-left); color: var(--panel-left); }
+.sidebar .map-button.banned-right { border-color: var(--panel-right); color: var(--panel-right); }

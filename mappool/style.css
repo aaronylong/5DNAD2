@@ -1,0 +1,240 @@
+/* ============================================================
+   Mappool (1920 x 1080), from the "waiting for picks" mockup (x1.406)
+   Content 160-850, chat 850-1080
+   ============================================================ */
+:root {
+    --header-x: 169px;
+
+    --column-x: 169px;          /* outer edge */
+    --column-width: 532px;
+    --column-top: 160px;        /* client area top */
+    --column-bottom: 850px;
+    --ban-height: 96px;
+    --ban-gap: 20px;
+    --pick-gap: 10px;
+    --row-gap: 24px;            /* bans -> picks */
+
+    --center-width: 412px;
+
+    --bottom-top: 850px;        /* chat / casters row */
+    --bottom-bottom: 1080px;
+}
+
+/* ============================================================
+   Pick / ban columns
+   Flex fills the height, so fewer picks = taller (5USC26 did it per best-of in CSS)
+   ============================================================ */
+.side-column {
+    position: absolute;
+    top: var(--column-top);
+    height: calc(var(--column-bottom) - var(--column-top));
+    width: var(--column-width);
+    display: flex;
+    flex-direction: column;
+    gap: var(--row-gap);
+}
+.side-left { left: var(--column-x); }
+.side-right { right: var(--column-x); }
+
+.ban-row {
+    height: var(--ban-height);
+    flex-shrink: 0;
+    display: flex;
+    gap: var(--ban-gap);
+}
+
+.pick-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--pick-gap);
+}
+
+.slot {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    border: var(--line);
+    background-color: var(--fill);
+    overflow: hidden;
+}
+.side-right .slot { justify-content: flex-end; }
+
+/* Cover, cropped (4wc / 5USC26 tiles) */
+.slot-image {
+    position: absolute;
+    inset: 0;
+    background: center / cover no-repeat;
+    opacity: 0;
+    transition: opacity 300ms ease-in-out;
+}
+.slot.filled .slot-image { opacity: 1; }
+
+/* Label on the team's edge */
+.slot-label {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+    font-size: 36px;
+    font-weight: var(--weight-strong);
+    text-shadow: 4px 4px 8px var(--blue);
+    opacity: 0;
+}
+.slot.filled .slot-label { opacity: 1; }
+
+/* Bans: grey image, X on the team edge, label opposite */
+.ban-slot .slot-image { filter: grayscale(1) brightness(0.55); }
+.slot-x {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    height: 65%;
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    opacity: 0;
+}
+/* X in line with the pick labels (20px inset) */
+.side-left .slot-x { left: 20px; }
+.side-right .slot-x { right: 20px; }
+.side-left .ban-slot { justify-content: flex-end; }
+.side-right .ban-slot { justify-content: flex-start; }
+.ban-slot.filled .slot-x { opacity: 1; }
+/* Red shadows on bans */
+.ban-slot { --ban-shadow: #E8344A; }
+.ban-slot .slot-label { text-shadow: 4px 4px 8px var(--ban-shadow); }
+.slot-x { filter: drop-shadow(6px 6px 6px var(--ban-shadow)); }
+
+/* ============================================================
+   Now playing, vertical "map deets": image on top, card below
+   ============================================================ */
+.now-playing {
+    position: absolute;
+    top: var(--column-top);
+    left: calc((var(--width) - var(--center-width)) / 2);
+    width: var(--center-width);
+    height: calc(var(--column-bottom) - var(--column-top));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.np-image-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+    border: var(--line);
+    overflow: hidden;
+    background-color: var(--fill);
+}
+.np-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Top right of the image */
+.np-slot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 4px 12px;
+    background-color: var(--fill);
+    border-left: var(--line);
+    border-bottom: var(--line);
+    font-size: 30px;
+    font-weight: var(--weight-strong);
+}
+
+/* Bottom left of the card, fixed height; "…" only past the card width */
+.now-playing { --np-picker-height: 34px; }
+.np-picker {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    max-width: 100%;
+    height: var(--np-picker-height);
+    line-height: var(--np-picker-height);
+    padding: 0 14px;
+    background-color: var(--white);
+    color: var(--fill);
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.np-picker-team {
+    font-weight: var(--weight-strong);
+    text-transform: uppercase;
+}
+
+/* Song + difficulty fixed from the top, stats centred above PICKED BY (bottom padding = its height) */
+.np-card {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 26px var(--np-picker-height);
+    border: var(--line);
+    background-color: var(--fill);
+}
+/* Fixed height = difficulty never moves (fits 2 title lines) */
+.np-song {
+    height: 122px;
+    flex-shrink: 0;
+}
+/* Keeps the stats put after the difficulty moved up 12px */
+.np-difficulty { margin-bottom: 12px; }
+.np-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.np-small {
+    font-size: 15px;
+    line-height: 20px;
+}
+.np-medium {
+    font-size: 20px;
+    line-height: 26px;
+}
+.np-large {
+    font-size: 28px;
+    line-height: 36px;
+}
+.np-ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.np-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+/* Label over value */
+.np-stats {
+    margin: auto 0;   /* equal gaps above / below */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 16px;
+    text-align: center;
+}
+
+/* ============================================================
+   Lobby chat, bottom left, no box
+   ============================================================ */
+.mappool-chat {
+    left: var(--column-x);
+    top: var(--bottom-top);
+    width: var(--column-width);
+    height: calc(var(--bottom-bottom) - var(--bottom-top));
+    padding: 8px 0;   /* = gameplay chat box */
+}

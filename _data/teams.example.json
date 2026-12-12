@@ -1,0 +1,8 @@
+[
+    {
+        "teamName": "Example Team",
+        "players": [
+            { "id": 2, "name": "peppy" }
+        ]
+    }
+]

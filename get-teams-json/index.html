@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>5DNAD2 - Generate teams.json</title>
+    <script src="../_shared/deps/jquery-4.0.0.min.js"></script>
+</head>
+<body>
+    <p>Paste rows from the sheet: <code>Team Name &lt;TAB&gt; 8 player names &lt;TAB&gt; 8 player IDs</code> (IDs in the same order as the names).</p>
+    <p>Team names must match what the tourney client shows (that is where scenes read names from).</p>
+    <textarea id="textarea" rows="20" cols="120"></textarea><br>
+    <button id="button">Generate</button>
+    <p id="status"></p>
+    <pre id="warnings" style="color: #c00"></pre>
+    <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* Team intro, from the "Team Intro" sketch (no starburst) */
+:root {
+    --intro-x: 150px;          /* outer edge */
+    --intro-top: 489px;        /* image top */
+}
+
+.intro-logo {
+    position: absolute;
+    top: 92px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 510px;
+}
+
+.intro-team {
+    position: absolute;
+    top: var(--intro-top);
+    display: flex;
+    flex-direction: column;
+}
+.intro-team-left { left: var(--intro-x); align-items: flex-start; }
+.intro-team-right { right: var(--intro-x); align-items: flex-end; }
+
+.intro-team-name {
+    margin-top: 32px;
+    max-width: 760px;
+    font-size: 46px;
+    line-height: 56px;
+    height: 56px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 2 x 4, captain top of the outer column */
+.intro-roster {
+    margin-top: 32px;
+    display: flex;
+    gap: 36px;
+}
+.roster-column {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+/* Right team right-aligned */
+.intro-team-right .roster-column { align-items: flex-end; text-align: right; }

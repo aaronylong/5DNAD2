@@ -196,3 +196,4 @@ browser console; the mappool also has `window.__5dnad2.getState()`.
 
 - Pick winners are recorded (`state.winners`) but not shown on the slots.
 - Decorative designs on various scenes.
+- Traditional mappool scene or maps remaining info

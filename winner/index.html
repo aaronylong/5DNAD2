@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>5DNAD2 Winner</title>
+
+    <link rel="stylesheet" href="../_shared/css/common.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="../_shared/deps/jquery-4.0.0.min.js"></script>
+    <script src="../_shared/deps/reconnecting-websocket.min.js"></script>
+</head>
+<body>
+    <div class="main">
+        <video class="background-video" autoplay loop muted playsinline src="../_shared/assets/teamwinner.mp4"></video>
+
+        <img class="winner-logo" src="../_shared/assets/logo-long.png">
+
+        <!-- Hidden until there's a winner / leader -->
+        <div class="winner-content hidden" id="winner-content">
+            <div class="winner-title">WINNER</div>
+            <div class="team-image-frame team-image-large"><img class="team-image missing" id="winner-image"></div>
+            <div class="winner-team-name" id="winner-name"></div>
+            <div class="winner-roster" id="winner-roster"></div>
+        </div>
+    </div>
+
+    <script type="module" src="index.js"></script>
+</body>
+</html>
