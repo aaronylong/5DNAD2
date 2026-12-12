@@ -41,8 +41,8 @@
                 "id": "basic_eq_filter",
                 "versioned_id": "basic_eq_filter",
                 "settings": {
-                    "mid": -6,
-                    "high": -2
+                    "mid": -4.0,
+                    "high": -2.0
                 },
                 "mixers": 255,
                 "sync": 0,
@@ -806,19 +806,20 @@
     "transition_duration": 300,
     "transitions": [
         {
+            "name": "Stinger",
+            "id": "obs_stinger_transition",
+            "settings": {
+                "preload": true,
+                "transition_point": 1000,
+                "path": "C:/Users/aaron/Desktop/tourney/Tosu/static/5DNAD2/OBS/transition.mov",
+                "audio_fade_style": 1
+            }
+        },
+        {
             "name": "Slide",
             "id": "slide_transition",
             "settings": {
                 "direction": "left"
-            }
-        },
-        {
-            "name": "Stinger",
-            "id": "obs_stinger_transition",
-            "settings": {
-                "path": "C:/Users/aaron/Desktop/tourney/Tosu/static/5DNAD2/transition.mov",
-                "preload": true,
-                "transition_point": 1000
             }
         },
         {
@@ -855,9 +856,9 @@
     "saved_projectors": [],
     "preview_locked": false,
     "scaling_enabled": true,
-    "scaling_level": -7,
+    "scaling_level": -8,
     "scaling_off_x": 0.0,
-    "scaling_off_y": 39.0,
+    "scaling_off_y": 4.0,
     "virtual-camera": {
         "type2": 3
     },
@@ -1010,8 +1011,8 @@
                     "id": "basic_eq_filter",
                     "versioned_id": "basic_eq_filter",
                     "settings": {
-                        "mid": -7,
-                        "high": 2.6
+                        "mid": -4.0,
+                        "high": -1.0
                     },
                     "mixers": 255,
                     "sync": 0,
@@ -1079,7 +1080,7 @@
             "id": "ffmpeg_source",
             "versioned_id": "ffmpeg_source",
             "settings": {
-                "local_file": "C:/Users/aaron/Desktop/tourney/Tosu/static/5DNAD2/ending.mp4",
+                "local_file": "C:/Users/aaron/Desktop/tourney/Tosu/static/5DNAD2/OBS/ending.mp4",
                 "looping": true,
                 "restart_on_activate": false
             },
@@ -1586,7 +1587,7 @@
                             "duration": 0
                         },
                         "private_settings": {
-                            "collapsed": false
+                            "collapsed": true
                         }
                     },
                     {
@@ -2808,10 +2809,10 @@
                 "libobs.hide_scene_item.2": [],
                 "libobs.show_scene_item.1": [],
                 "libobs.hide_scene_item.1": [],
-                "libobs.show_scene_item.6": [],
-                "libobs.hide_scene_item.6": [],
                 "libobs.show_scene_item.7": [],
-                "libobs.hide_scene_item.7": []
+                "libobs.hide_scene_item.7": [],
+                "libobs.show_scene_item.6": [],
+                "libobs.hide_scene_item.6": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
@@ -2853,36 +2854,7 @@
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
             "monitoring_enabled": false,
-            "private_settings": {},
-            "filters": [
-                {
-                    "prev_ver": 553648131,
-                    "name": "Gain",
-                    "uuid": "4ab2bcf2-5fd0-4c8f-b91c-81b92a4b90e2",
-                    "id": "gain_filter",
-                    "versioned_id": "gain_filter",
-                    "settings": {
-                        "db": 5
-                    },
-                    "mixers": 255,
-                    "sync": 0,
-                    "flags": 0,
-                    "volume": 1.0,
-                    "balance": 0.5,
-                    "enabled": true,
-                    "muted": false,
-                    "push-to-mute": false,
-                    "push-to-mute-delay": 0,
-                    "push-to-talk": false,
-                    "push-to-talk-delay": 0,
-                    "hotkeys": {},
-                    "deinterlace_mode": 0,
-                    "deinterlace_field_order": 0,
-                    "monitoring_type": 0,
-                    "monitoring_enabled": false,
-                    "private_settings": {}
-                }
-            ]
+            "private_settings": {}
         },
         {
             "prev_ver": 553648131,
@@ -3504,7 +3476,7 @@
             "id": "ffmpeg_source",
             "versioned_id": "ffmpeg_source",
             "settings": {
-                "local_file": "C:/Users/aaron/Desktop/tourney/Tosu/static/5DNAD2/tech.mp4",
+                "local_file": "C:/Users/aaron/Desktop/tourney/Tosu/static/5DNAD2/OBS/tech.mp4",
                 "looping": true,
                 "restart_on_activate": false
             },

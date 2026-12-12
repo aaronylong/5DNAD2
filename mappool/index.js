@@ -87,7 +87,7 @@ function createSlot(type) {
         $("<div>", { class: "slot-label" })
     )
     if (type === "ban") $slot.append($("<img>", { class: "slot-x", src: "../_shared/assets/star-filled.png" }))
-    // "Lost by …" tag, lost picks only
+    // "Won by …" / "Lost by …" tag once played
     if (type === "pick") $slot.append($("<div>", { class: "slot-result hidden" }).append(
         $("<span>", { class: "slot-result-text" }),
         $("<span>", { class: "slot-result-icon" })
@@ -107,7 +107,7 @@ function render() {
     for (const side of SIDES) {
         renderSlots($(`#picks-${side}`), state.picks[side])
         renderSlots($(`#bans-${side}`), state.bans[side])
-        renderLostPicks(side)
+        renderPickResults(side)
     }
 
     renderStars(state.stars, round.firstTo, state.starsVisible)
@@ -139,15 +139,18 @@ function renderSlots($container, ids) {
     })
 }
 
-/** Tag on picks the other team won (needs a recorded result, see onIpcState) */
-function renderLostPicks(side) {
+/** Won / lost tag on played picks (needs a recorded result, see onIpcState) */
+function renderPickResults(side) {
     $(`#picks-${side}`).children().each(function (i) {
         const id = state.picks[side][i]
         // margins are only set together with winners
         const margin = state.margins[id]
-        const lost = margin !== undefined && state.winners[id] !== side
-        const $tag = $(this).find(".slot-result").toggleClass("hidden", !lost)
-        if (lost) $tag.find(".slot-result-text").text(`Lost by ${formatResult(margin, getWinCondition(findBeatmap(id)))}`)
+        const played = margin !== undefined
+        const won = state.winners[id] === side
+        const $tag = $(this).find(".slot-result")
+            .toggleClass("hidden", !played)
+            .toggleClass("slot-result-lost", played && !won)
+        if (played) $tag.find(".slot-result-text").text(`${won ? "Won" : "Lost"} by ${formatResult(margin, getWinCondition(findBeatmap(id)))}`)
     })
 }
 

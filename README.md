@@ -64,8 +64,9 @@ Caster cams (two boxes, bottom centre) and the empty bottom-right of the mappool
   pool, so once anything has been picked, banned or scored it needs a second click within 3 seconds.
 - **Stars**: set by the overlay only: ±1 per side and show / hide, plus an automatic star for the team ahead
   (under the map's win condition) when the results screen appears (stars on, pool map). That star also records
-  the map's winner and margin; a pick the other team won gets a white `Lost by 180,300` tag on its inner bottom
-  corner (`98.34%` / `3 misses` style on acc / miss maps). Manual ±1 stars record nothing, so no tag.
+  the map's winner and margin, shown as a tag on the pick's inner bottom corner: white `Won by 180,300` if the
+  picking team won, blue `Lost by 180,300` if not (`98.34%` / `3 misses` style on acc / miss maps). Manual ±1
+  stars record nothing, so no tag.
 - **Next picker / Autopick**: with autopick on, loading an unused pool map in the client picks it for the next
   picker and flips the next picker. Setting the next picker from NONE to LEFT / RIGHT turns autopick on.
 - **Mappool**: Left click = left pick, Right click = right pick, Ctrl + click = ban, Alt + click = clear.
@@ -182,7 +183,7 @@ browser console; the mappool also has `window.__5dnad2.getState()`.
 | Team name autocomplete (`resolveTeamName`) | New for 5DNAD2 | Completes names cut off by the room name limit. |
 | `core/state.js` shared state | 4wc / Catfe use localStorage, 5EC27 / 5USC26 cookies | One JSON object + `storage` event and polling. Mappool is the only writer. |
 | `core/obs.js` scene buttons + delayed transitions | 5EC27 `scheduleSceneTransition` (from 5USC26) | Countdown label; auto advance gate on every transition. `queueSceneTransition` (new) waits for a pending switch. |
-| Lost pick tag | New for 5DNAD2 (team concept) | Margin from the results star; ban star as the icon. |
+| Won / lost pick tags | New for 5DNAD2 (team concept) | Margin from the results star; ban star as the icon. |
 | Control panel layout + click conventions | 5EC27 / 5USC26 sidebars | Re-rendered from state instead of DOM edits. Clear moved from Shift (5EC27) to Alt. Scene buttons 60 px tall as in 5USC26. |
 | Autopick | 5EC27 / 5USC26 | |
 | Winner scene + results → Winner transition | 5EC27 winner scene / auto advance | Winner read from the shared stars instead of a `winnerTeam` cookie. |

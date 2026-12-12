@@ -107,7 +107,7 @@
 .ban-slot .slot-label { text-shadow: 4px 4px 8px var(--ban-shadow); }
 .slot-x { filter: drop-shadow(6px 6px 6px var(--ban-shadow)); }
 
-/* Lost picks: white tag on the inner bottom corner, star icon on the outer end (concept) */
+/* Played picks: tag on the inner bottom corner, star icon on the outer end (concept). Won = white, lost = blue */
 .slot-result {
     position: absolute;
     z-index: 3;
@@ -134,6 +134,15 @@
     -webkit-mask: url("../_shared/assets/star-filled.png") center / contain no-repeat;
     mask: url("../_shared/assets/star-filled.png") center / contain no-repeat;
 }
+/* Lost: blue, white text + icon, outlined on the open sides (like the now playing slot tag) */
+.slot-result-lost {
+    background-color: var(--fill);
+    color: var(--white);
+    border-top: var(--line);
+}
+.slot-result-lost .slot-result-icon { background-color: var(--white); }
+.side-left .slot-result-lost { border-left: var(--line); }
+.side-right .slot-result-lost { border-right: var(--line); }
 
 /* ============================================================
    Now playing, vertical "map deets": image on top, card below
