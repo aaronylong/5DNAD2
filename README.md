@@ -63,16 +63,21 @@ Caster cams (two boxes, bottom centre) and the empty bottom-right of the mappool
   cycles through the rounds in file order. Switching starts a fresh match (picks, bans, stars) on that round's
   pool, so once anything has been picked, banned or scored it needs a second click within 3 seconds.
 - **Stars**: set by the overlay only: ±1 per side and show / hide, plus an automatic star for the team ahead
-  (under the map's win condition) when the results screen appears (stars on, pool map).
+  (under the map's win condition) when the results screen appears (stars on, pool map). That star also records
+  the map's winner and margin; a pick the other team won gets a white `Lost by 180,300` tag on its inner bottom
+  corner (`98.34%` / `3 misses` style on acc / miss maps). Manual ±1 stars record nothing, so no tag.
 - **Next picker / Autopick**: with autopick on, loading an unused pool map in the client picks it for the next
   picker and flips the next picker. Setting the next picker from NONE to LEFT / RIGHT turns autopick on.
 - **Mappool**: Left click = left pick, Right click = right pick, Ctrl + click = ban, Alt + click = clear.
   A cleared slot stays empty and is the next one filled.
 - **Scenes**: auto advance, **on by default** (also after a reload): pick → Gameplay after 30 s, playing →
-  Gameplay now, results → Mappool after 30 s (→ Winner once a team reaches the winning star count). Delays are
-  `PICK_TO_GAMEPLAY_DELAY_MS` / `RESULTS_TO_NEXT_SCENE_DELAY_MS` in `mappool/index.js`. Plus manual scene buttons.
+  Gameplay now, results → Mappool after 30 s (→ Winner once a team reaches the winning star count). Loading the
+  TB map counts as the pick (TB → Gameplay after 30 s). A pick or TB during the results countdown keeps the
+  Mappool switch, then goes to Gameplay 15 s after it. Delays are `PICK_TO_GAMEPLAY_DELAY_MS` /
+  `QUEUED_PICK_TO_GAMEPLAY_DELAY_MS` / `RESULTS_TO_NEXT_SCENE_DELAY_MS` in `mappool/index.js`. Plus manual scene
+  buttons.
 
-The match (round, picks, bans, stars, winners) is saved in localStorage (key `5dnad2:match`), so refreshing the
+The match (round, picks, bans, stars, winners + margins) is saved in localStorage (key `5dnad2:match`), so refreshing the
 mappool source restores it. It is discarded when its round is no longer in beatmaps.json, and picks / bans of
 maps no longer in the pool are cleared. All sources must use the same address (`127.0.0.1` and `localhost` don't
 share storage).
@@ -97,7 +102,8 @@ There is no default format: if no beatmaps.json loads, or its round name isn't i
 show no pick/ban slots and no stars.
 There is no named TB slot. When both teams are one star from winning (4-4, 5-5, 6-6), the next pool map that
 loads without a team pick is the tiebreaker: both now playing cards show `<SLOT> (TB)` (e.g. `NM3 (TB)`)
-and autopick skips it. It is not placed in either pick column.
+and autopick skips it. It is not placed in either pick column, but loading it still starts the 30 s auto advance to
+Gameplay.
 
 ## Beatmap data: pool JSON vs live tosu
 
@@ -175,7 +181,8 @@ browser console; the mappool also has `window.__5dnad2.getState()`.
 | Chat hidden while scores visible | 5USC26 gameplay | Gameplay chat sits on a blue box over the Twitch chat source. |
 | Team name autocomplete (`resolveTeamName`) | New for 5DNAD2 | Completes names cut off by the room name limit. |
 | `core/state.js` shared state | 4wc / Catfe use localStorage, 5EC27 / 5USC26 cookies | One JSON object + `storage` event and polling. Mappool is the only writer. |
-| `core/obs.js` scene buttons + delayed transitions | 5EC27 `scheduleSceneTransition` (from 5USC26) | Countdown label; auto advance gate on every transition. |
+| `core/obs.js` scene buttons + delayed transitions | 5EC27 `scheduleSceneTransition` (from 5USC26) | Countdown label; auto advance gate on every transition. `queueSceneTransition` (new) waits for a pending switch. |
+| Lost pick tag | New for 5DNAD2 (team concept) | Margin from the results star; ban star as the icon. |
 | Control panel layout + click conventions | 5EC27 / 5USC26 sidebars | Re-rendered from state instead of DOM edits. Clear moved from Shift (5EC27) to Alt. Scene buttons 60 px tall as in 5USC26. |
 | Autopick | 5EC27 / 5USC26 | |
 | Winner scene + results → Winner transition | 5EC27 winner scene / auto advance | Winner read from the shared stars instead of a `winnerTeam` cookie. |
@@ -194,6 +201,4 @@ browser console; the mappool also has `window.__5dnad2.getState()`.
 
 ## Not done yet / known gaps
 
-- Pick winners are recorded (`state.winners`) but not shown on the slots.
 - Decorative designs on various scenes.
-- Traditional mappool scene or maps remaining info

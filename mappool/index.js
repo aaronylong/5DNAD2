@@ -6,15 +6,16 @@ import { updateChat } from "../_shared/core/chat.js"
 import { findBeatmap, getBeatmaps, getRoundNames, loadBeatmaps, loadTeams, setActiveRound, slotName } from "../_shared/core/data.js"
 import { getTeamNames, renderStars, setRoundName, updateTeams } from "../_shared/core/header.js"
 import { renderNowPlaying, resolveNowPlaying } from "../_shared/core/nowplaying.js"
-import { buildSceneButtons, cancelSceneTransition, scheduleSceneTransition, SCENES } from "../_shared/core/obs.js"
+import { buildSceneButtons, cancelSceneTransition, queueSceneTransition, scheduleSceneTransition, SCENES } from "../_shared/core/obs.js"
 import { getRoundConfig } from "../_shared/core/rounds.js"
-import { calculateTeamResult } from "../_shared/core/scores.js"
+import { calculateTeamResult, formatResult, getWinCondition } from "../_shared/core/scores.js"
 import { createDefaultState, findPicker, fitSlots, isTiebreakerState, isUsed, loadState, nowPlayingSlot, saveState } from "../_shared/core/state.js"
 import { createTosuWsSocket } from "../_shared/core/websocket.js"
 
 const SIDES = ["left", "right"]
 // Auto advance delays (5EC27 PICK_TO_TRANSITION_DELAY_MS)
 const PICK_TO_GAMEPLAY_DELAY_MS = 30_000
+const QUEUED_PICK_TO_GAMEPLAY_DELAY_MS = 15_000   // pick / TB during results: Mappool shown this long
 const RESULTS_TO_NEXT_SCENE_DELAY_MS = 30_000   // -> Mappool, or Winner if match over
 
 /** @type {import("../_shared/core/state.js").MatchState} */
@@ -86,6 +87,11 @@ function createSlot(type) {
         $("<div>", { class: "slot-label" })
     )
     if (type === "ban") $slot.append($("<img>", { class: "slot-x", src: "../_shared/assets/star-filled.png" }))
+    // "Lost by …" tag, lost picks only
+    if (type === "pick") $slot.append($("<div>", { class: "slot-result hidden" }).append(
+        $("<span>", { class: "slot-result-text" }),
+        $("<span>", { class: "slot-result-icon" })
+    ))
     return $slot
 }
 
@@ -101,6 +107,7 @@ function render() {
     for (const side of SIDES) {
         renderSlots($(`#picks-${side}`), state.picks[side])
         renderSlots($(`#bans-${side}`), state.bans[side])
+        renderLostPicks(side)
     }
 
     renderStars(state.stars, round.firstTo, state.starsVisible)
@@ -132,6 +139,18 @@ function renderSlots($container, ids) {
     })
 }
 
+/** Tag on picks the other team won (needs a recorded result, see onIpcState) */
+function renderLostPicks(side) {
+    $(`#picks-${side}`).children().each(function (i) {
+        const id = state.picks[side][i]
+        // margins are only set together with winners
+        const margin = state.margins[id]
+        const lost = margin !== undefined && state.winners[id] !== side
+        const $tag = $(this).find(".slot-result").toggleClass("hidden", !lost)
+        if (lost) $tag.find(".slot-result-text").text(`Lost by ${formatResult(margin, getWinCondition(findBeatmap(id)))}`)
+    })
+}
+
 function setToggle($button, isOn, label) {
     $button.text(`${label}: ${isOn ? "ON" : "OFF"}`).toggleClass("toggle-active", isOn).toggleClass("toggle-inactive", !isOn)
 }
@@ -152,8 +171,15 @@ function placeMap(beatmapId, side, action) {
     list[index] = Number(beatmapId)
     commit()
 
-    if (action === "pick" && autoAdvance) scheduleSceneTransition(SCENES.gameplay, PICK_TO_GAMEPLAY_DELAY_MS, $autoAdvanceLabel)
+    if (action === "pick" && autoAdvance) queueSceneTransition(SCENES.gameplay, PICK_TO_GAMEPLAY_DELAY_MS, $autoAdvanceLabel, QUEUED_PICK_TO_GAMEPLAY_DELAY_MS)
     return true
+}
+
+/** TB is never placed as a pick, so loading it counts as the pick for auto advance */
+function tryTiebreakerTransition(np) {
+    if (!autoAdvance || !np.poolMap || isUsed(state, np.id)) return
+    if (!isTiebreakerState(state, round.firstTo)) return
+    queueSceneTransition(SCENES.gameplay, PICK_TO_GAMEPLAY_DELAY_MS, $autoAdvanceLabel, QUEUED_PICK_TO_GAMEPLAY_DELAY_MS)
 }
 
 /** Slot left empty (null), others don't shift */
@@ -165,6 +191,7 @@ function clearMap(beatmapId) {
         }
     }
     delete state.winners[id]
+    delete state.margins[id]
     commit()
 }
 
@@ -205,8 +232,11 @@ function onTosuMessage(data) {
 
     const np = resolveNowPlaying(data)
     if (np.id !== currentMapId) {
+        // Not on the first message (no switch on reload)
+        const isMapChange = currentMapId !== undefined
         currentMapId = np.id
         tryAutopick(np)
+        if (isMapChange) tryTiebreakerTransition(np)
     }
     const pickerSide = findPicker(state, np.id)
     np.slot = nowPlayingSlot(state, round.firstTo, np, pickerSide)
@@ -245,6 +275,7 @@ function onIpcState(newState, np) {
         const winner = lastResult.leader
         if (winner && np.poolMap && state.starsVisible) {
             state.winners[np.id] = winner
+            state.margins[np.id] = lastResult.difference
             changeStars(winner, 1)
         }
 

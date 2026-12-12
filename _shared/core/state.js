@@ -12,6 +12,7 @@ const POLL_MS = 300
  * @property {{left: (number|null)[], right: (number|null)[]}} bans   beatmap IDs per slot
  * @property {{left: (number|null)[], right: (number|null)[]}} picks  beatmap IDs per slot
  * @property {Object<string, "left"|"right">} winners  beatmap ID -> side
+ * @property {Object<string, number>} margins  beatmap ID -> winning difference (wincon units)
  * @property {"left"|"right"|"none"} nextPicker
  */
 
@@ -24,6 +25,7 @@ export function createDefaultState(round = "") {
         bans: { left: [], right: [] },
         picks: { left: [], right: [] },
         winners: {},
+        margins: {},
         nextPicker: "none",
     }
 }

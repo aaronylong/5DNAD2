@@ -13,6 +13,8 @@ const obsSetCurrentScene = window.obsstudio?.setCurrentScene?.bind(window.obsstu
 
 let transitionTimeout
 let countdownInterval
+let pendingScene = null
+let afterPending = null
 
 /** "GO TO: <scene>" button per scene, active one highlighted */
 export function buildSceneButtons($container) {
@@ -37,6 +39,8 @@ function highlightScene($container, sceneName) {
 export function scheduleSceneTransition(targetScene, delayMs, $label) {
     clearTimeout(transitionTimeout)
     clearInterval(countdownInterval)
+    pendingScene = targetScene
+    afterPending = null
 
     const endsAt = Date.now() + delayMs
     const tick = () => {
@@ -52,11 +56,24 @@ export function scheduleSceneTransition(targetScene, delayMs, $label) {
         obsGetCurrentScene(currentScene => {
             if (currentScene?.name !== targetScene) obsSetCurrentScene(targetScene)
         })
+        pendingScene = null
+        afterPending?.()   // schedules (and clears afterPending)
     }, delayMs)
+}
+
+/** Same, but if a switch to another scene is pending, start after it with queuedDelayMs (pick / TB during results still shows Mappool briefly) */
+export function queueSceneTransition(targetScene, delayMs, $label, queuedDelayMs) {
+    if (pendingScene && pendingScene !== targetScene) {
+        afterPending = () => scheduleSceneTransition(targetScene, queuedDelayMs, $label)
+        return
+    }
+    scheduleSceneTransition(targetScene, delayMs, $label)
 }
 
 export function cancelSceneTransition($label) {
     clearTimeout(transitionTimeout)
     clearInterval(countdownInterval)
+    pendingScene = null
+    afterPending = null
     $label?.text("")
 }

@@ -1,0 +1,13 @@
+# Files Git skips (never uploaded to GitHub)
+
+# Secret: osu! API key (osu-api.example.json shows the format)
+_data/osu-api.json
+
+# Visual Studio cache
+.vs/
+
+# Too big for GitHub (100 MB limit), kept on this PC only
+OBS/_tech.mp4
+OBS/_ending.mp4
+_shared/assets/_teamintro.mp4
+_shared/assets/_teamwinner.mp4

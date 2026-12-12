@@ -107,6 +107,34 @@
 .ban-slot .slot-label { text-shadow: 4px 4px 8px var(--ban-shadow); }
 .slot-x { filter: drop-shadow(6px 6px 6px var(--ban-shadow)); }
 
+/* Lost picks: white tag on the inner bottom corner, star icon on the outer end (concept) */
+.slot-result {
+    position: absolute;
+    z-index: 3;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 10px;
+    background-color: var(--white);
+    color: var(--fill);
+    font-size: 15px;   /* = stat labels */
+    font-weight: var(--weight-strong);
+    white-space: nowrap;
+}
+.side-left .slot-result { right: 0; }
+.side-right .slot-result { left: 0; flex-direction: row-reverse; }
+/* Ban star, tinted */
+.slot-result-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    background-color: var(--fill);
+    -webkit-mask: url("../_shared/assets/star-filled.png") center / contain no-repeat;
+    mask: url("../_shared/assets/star-filled.png") center / contain no-repeat;
+}
+
 /* ============================================================
    Now playing, vertical "map deets": image on top, card below
    ============================================================ */

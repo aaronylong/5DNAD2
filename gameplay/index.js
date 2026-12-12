@@ -5,7 +5,7 @@ import { loadBeatmaps, loadTeams, setActiveRound } from "../_shared/core/data.js
 import { getTeamNames, renderStars, setRoundName, updateTeams } from "../_shared/core/header.js"
 import { renderNowPlaying, resolveNowPlaying } from "../_shared/core/nowplaying.js"
 import { getRoundConfig } from "../_shared/core/rounds.js"
-import { calculateTeamResult } from "../_shared/core/scores.js"
+import { calculateTeamResult, formatResult } from "../_shared/core/scores.js"
 import { createDefaultState, findPicker, nowPlayingSlot, onStateChange } from "../_shared/core/state.js"
 import { createTosuWsSocket } from "../_shared/core/websocket.js"
 // Score bar curve from 5EC27 / 5USC26; full bar at max difference per wincon
@@ -54,9 +54,6 @@ function countTo(key, value) {
     animations[key].update(value)
 }
 
-// Acc / miss maps: plain text, no count-up
-const formatAccuracy = value => `${value.toFixed(2)}%`
-const formatMisses = value => `${value} ${value === 1 ? "miss" : "misses"}`
 let renderedWincon = "score"
 
 function renderScores(result) {
@@ -73,10 +70,10 @@ function renderScores(result) {
     } else {
         // Stop count-ups overwriting the text
         if (renderedWincon === "score") Object.values(animations).forEach(animation => animation.reset())
-        const format = wincon === "accuracy" ? formatAccuracy : formatMisses
-        $("#score-left").text(format(left))
-        $("#score-right").text(format(right))
-        $("#score-diff").text(format(difference))
+        // Acc / miss maps: plain text, no count-up
+        $("#score-left").text(formatResult(left, wincon))
+        $("#score-right").text(formatResult(right, wincon))
+        $("#score-diff").text(formatResult(difference, wincon))
     }
     renderedWincon = wincon
 

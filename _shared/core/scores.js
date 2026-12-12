@@ -26,6 +26,13 @@ export function getScoreMultiplier(mods, poolMap) {
     return 1
 }
 
+/** Score "1,234,567" / acc "1.23%" / misses "3 misses" */
+export function formatResult(value, wincon) {
+    if (wincon === "accuracy") return `${value.toFixed(2)}%`
+    if (wincon === "misses") return `${value} ${value === 1 ? "miss" : "misses"}`
+    return Math.round(value).toLocaleString("en-US")
+}
+
 /** From 5EC27 calculateTeamScores */
 export function calculateTeamResult(clients, poolMap) {
     const wincon = getWinCondition(poolMap)
